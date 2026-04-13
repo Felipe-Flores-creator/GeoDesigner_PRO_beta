@@ -1,0 +1,85 @@
+{
+    "name": "geodesigner-pro",
+    "version": "12.5.0",
+    "description": "GeoDesigner PRO 12.5 | SIG Profesional - Portable Desktop App",
+    "main": "main.js",
+    "scripts": {
+        "start": "node start.js",
+        "dev": "node start.js --dev",
+        "dist": "electron-builder --win portable",
+        "dist-all": "electron-builder --win"
+    },
+    "keywords": [
+        "gis",
+        "map",
+        "geodesigner",
+        "leaflet"
+    ],
+    "author": "GeoDesigner PRO Team",
+    "license": "MIT",
+    "devDependencies": {
+        "cross-env": "^10.1.0",
+        "electron": "^25.9.8",
+        "electron-builder": "^24.13.3"
+    },
+    "build": {
+        "appId": "com.geodesigner.pro",
+        "productName": "GeoDesigner PRO 12.5",
+        "copyright": "Copyright © 2026 GeoDesigner PRO",
+        "directories": {
+            "output": "dist",
+            "buildResources": "build"
+        },
+        "asar": true,
+        "asarUnpack": [
+            "datos_ejemplo.csv"
+        ],
+        "files": [
+            "main.js",
+            "preload.js",
+            "index.html",
+            "app.js",
+            "map.js",
+            "labeling.js",
+            "calculadora.js",
+            "gauges.js",
+            "agro-table.js",
+            "gis-table.js",
+            "agro.js",
+            "vector-gis.js",
+            "datos_ejemplo.csv"
+        ],
+        "win": {
+            "target": [
+                {
+                    "target": "portable",
+                    "arch": [
+                        "x64"
+                    ]
+                },
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": "build/icon.ico"
+        },
+        "portable": {
+            "requestExecutionLevel": "user"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "installerIcon": "build/icon.ico",
+            "uninstallerIcon": "build/icon.ico"
+        },
+        "extraResources": [
+            {
+                "from": "datos_ejemplo.csv",
+                "to": "datos_ejemplo.csv"
+            }
+        ]
+    }
+}

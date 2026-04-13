@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoDesigner PRO 12.5 | SIG Profesional</title>
+
+    <!-- LIBRERÍAS EXTERNAS (CDN) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@3.9.4/dist/full.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- LIBRERÍAS SIG -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="https://unpkg.com/jsts@2.11.3/dist/jsts.min.js"></script>
+    <script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browserify.min.js"></script>
+    <script src="https://unpkg.com/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js"></script>
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950">
+    <div id="root"></div>
+
+    <!-- CARGA MODULAR ESTABILIZADA v9.1 -->
+    <!-- El orden es CRÍTICO para evitar errores de referencia -->
+    <script type="text/babel" src="gauges.js"></script>
+    <script type="text/babel" src="map.js"></script>
+    <script type="text/babel" src="calculadora.js"></script>
+    <script type="text/babel" src="vector-gis.js"></script>
+    <script type="text/babel" src="app.js"></script>
+
+    <script>
+        // Detector de errores global para depuración rápida
+        window.onerror = function (msg, url, line) {
+            console.error("CRITICAL ERROR:", msg, "at", url, ":", line);
+            // Evitar que la pantalla se quede en negro sin feedback
+            if (msg.includes('ReferenceError')) {
+                console.warn("Verificando secuencia de carga de componentes...");
+            }
+        };
+    </script>
+</body>
+
+</html>

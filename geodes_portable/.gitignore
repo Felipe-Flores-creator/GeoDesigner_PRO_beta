@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+dist/
+build/
+
+# IDEs y Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos de sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
+.gemini/
+
+# Backups locales (Rollbacks)
+rollback_*/
+temp_*/
+*.bak
+
+# Lanzadores locales (opcional pero recomendado mantener en local)
+start_app.bat
+launch_*.bat

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>GeoDesigner PRO 12.7 | Advanced GIS Platform</title>
+    <meta name="description" content="Professional GIS engineering software for advanced spatial analysis, 3D visualization, and real-time sensor tracking.">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/854/854878.png">
+
+    <!-- LIBRERÍAS EXTERNAS (CDN) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@3.9.4/dist/full.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- TABULATOR (Para tablas eficientes) -->
+    <link href="https://unpkg.com/tabulator-tables@6.3.0/dist/css/tabulator_semanticui.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.3.0/dist/js/tabulator.min.js"></script>
+
+    <!-- MapLibre GL (Para Visor 3D) -->
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+    <!-- LIBRERÍAS SIG -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="https://unpkg.com/jsts@2.11.3/dist/jsts.min.js"></script>
+    <script src="https://unpkg.com/proj4@2.12.1/dist/proj4.js"></script>
+    <script src="https://unpkg.com/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+    <script src="https://unpkg.com/georaster"></script>
+    <script src="https://cdn.jsdelivr.net/npm/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js"></script>
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://unpkg.com/shpjs@2.3.0/dist/shp.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+        .splash-loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(59, 130, 246, 0.1);
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .splash-title {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.5em;
+            color: white;
+            text-transform: uppercase;
+        }
+        .splash-sub {
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #3b82f6;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950">
+    <div id="splash-screen">
+        <div class="splash-loader"></div>
+        <div class="splash-title">GeoDesigner PRO</div>
+        <div class="splash-sub">Initializing GIS Engine v12.7...</div>
+    </div>
+    <div id="root"></div>
+
+    <!-- CARGA MODULAR ESTABILIZADA v9.1 -->
+    <script>
+        // Definición global defensiva para evitar ReferenceError en componentes React
+        window.isLightTheme = false;
+    </script>
+    <!-- El orden es CRÍTICO para evitar errores de referencia -->
+    <script type="text/babel" src="gauges.js"></script>
+    <script type="text/babel" src="controllers/layer_Controller.js"></script>
+    <script type="text/babel" src="ui/symbolCatalog.js"></script>
+    <script type="text/babel" src="ui/LayerPanel.js"></script>
+    <script type="text/babel" src="hazard-simulation.js"></script>
+    <script type="text/babel" src="map.js"></script>
+    <script type="text/babel" src="labeling.js"></script>
+    <script type="text/babel" src="calculadora.js"></script>
+    <script type="text/babel" src="vector-gis.js"></script>
+    <script type="text/babel" src="agro-table.js"></script>
+    <script type="text/babel" src="gis-table.js"></script>
+    <script type="text/babel" src="agro.js"></script>
+    <!-- Generación de PDFs (html2pdf) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script type="text/babel" src="video-builder.js"></script>
+    <script type="text/babel" src="visor3d-components.js"></script>
+    <script type="text/babel" src="vertex-editor.js"></script>
+    <script type="text/babel" src="truck-tracker.js"></script>
+    <script type="text/babel" src="smart-street.js"></script>
+    <script type="text/babel" src="report-builder.js"></script>
+    <script type="text/babel" src="app.js"></script>
+
+    <script>
+        // Forzar recarga completa si hay cambios en app.js (descomentar para usar)
+        // localStorage.clear(); location.reload();
+    </script>
+
+    <script>
+        // Detector de errores global para depuración rápida
+        window.onerror = function (msg, url, line) {
+            console.error("CRITICAL ERROR:", msg, "at", url, ":", line);
+            // Evitar que la pantalla se quede en negro sin feedback
+            if (msg.includes('ReferenceError')) {
+                console.warn("Verificando secuencia de carga de componentes...");
+            }
+        };
+
+        // Ocultar Splash Screen cuando todo esté listo
+        window.addEventListener('load', () => {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    setTimeout(() => {
+                        splash.style.display = 'none';
+                    }, 1000);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+
+</html>
